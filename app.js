@@ -528,9 +528,28 @@
 
   function onKey(e){ if (els.modal.getAttribute('aria-hidden') === 'false') return; if (e.key === 'Enter'){ onNext(); e.preventDefault(); } else if (e.key === ' '){ onReveal(); e.preventDefault(); } else if (e.key.toLowerCase() === 's'){ onSkip(); e.preventDefault(); } else if (e.key.toLowerCase() === 'a'){ setMode('all'); e.preventDefault(); } else if (e.key.toLowerCase() === 'm'){ setMode('mc'); e.preventDefault(); } else if (e.key.toLowerCase() === 'r'){ if (state.prefs.mode==='mc') renderOptions(true); e.preventDefault(); } else if (/^[1-9]$/.test(e.key)){ const idx = parseInt(e.key,10) - 1; const btn = els.options.children[idx]; if (btn) { btn.click(); e.preventDefault(); } } }
 
-  function showHelp(){ const d = document.createElement('div'); d.innerHTML = `<p><strong>Usage:</strong> Load a JSON or CSV dataset. Optionally set an Images Folder so relative <code>photo</code> paths resolve. No data leaves your device.</p><ul><li>Modes: All Names (A) / Multiple Choice (M)</li><li>Reveal (Space) • Skip (S) • Shuffle (R) • Next (Enter)</li><li>Number keys 1..9 choose options in MC</li></ul><p>Broken images show a placeholder. Use “Set Images Folder” or “Fix path…” to correct.</p>`; openModal('Help', d, { hideOk: true }); }
+  function showHelp(){
+    const d = document.createElement('div');
+    d.innerHTML = `
+      <p><strong>Usage:</strong> Build a dataset by selecting an Images Folder. The app scans .jpg/.jpeg/.png files, uses filenames as names, and starts the quiz. No data leaves your device.</p>
+      <ul>
+        <li>Modes: All Names (A) / Multiple Choice (M)</li>
+        <li>Reveal (Space) &middot; Skip (S) &middot; Shuffle (R) &middot; Next (Enter)</li>
+        <li>Number keys 1..9 choose options in MC</li>
+      </ul>
+      <p>Broken images show a placeholder. Use "Build Dataset From Images Folder" again to rebuild, or "Fix path." per item.</p>
+      <h3>Privacy &amp; Security</h3>
+      <ul>
+        <li>Runs only in your browser. This app is a static web page. It does not connect to any server.</li>
+        <li>No uploads. Student photos and names stay on your computer. When you select a folder, the files are read locally and displayed&mdash;never sent online.</li>
+        <li>Local progress only. Quiz results are stored in your browser's LocalStorage. You can clear them anytime, or export/import progress as a JSON file on your own device.</li>
+        <li>Offline safe. The page works without an internet connection. A strict Content-Security-Policy prevents network requests and third-party scripts.</li>
+        <li>Transparency. You can inspect the full source code here: <a href="https://github.com/danielmantai/name-quiz" target="_blank" rel="noopener">https://github.com/danielmantai/name-quiz</a></li>
+      </ul>
+    `;
+    openModal('Help', d, { hideOk: true });
+  }
 
-  function showHelp(){ const d = document.createElement('div'); d.innerHTML = `<p><strong>Usage:</strong> Build a dataset by selecting an Images Folder. The app scans .jpg/.jpeg/.png files, uses filenames as names, and starts the quiz. No data leaves your device.</p><ul><li>Modes: All Names (A) / Multiple Choice (M)</li><li>Reveal (Space) • Skip (S) • Shuffle (R) • Next (Enter)</li><li>Number keys 1..9 choose options in MC</li></ul><p>Broken images show a placeholder. Use “Build Dataset From Images Folder” again to rebuild, or “Fix path…” per item.</p>`; openModal('Help', d, { hideOk: true }); }
   function downloadBlob(blob, filename){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
 
   init();
