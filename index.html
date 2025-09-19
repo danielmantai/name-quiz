@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Name Quiz (Offline)</title>
+    <!-- Strict CSP: offline-only, no network -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' data: blob: file:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'self';"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">🧠</span>
+        <h1>Name Quiz (Offline)</h1>
+      </div>
+      <nav class="toolbar" aria-label="Dataset and app controls">
+        <label class="file-btn" for="dirImages">Build Dataset From Images Folder</label>
+        <input id="dirImages" type="file" webkitdirectory directory multiple />
+
+        <button id="manageDatasetsBtn" class="secondary">Datasets</button>
+        <button id="exportProgressBtn" class="secondary">Export Progress</button>
+        <label class="file-btn secondary" for="importProgress">Import Progress</label>
+        <input id="importProgress" type="file" accept=".json" />
+        <button id="helpBtn" class="secondary">Help</button>
+      </nav>
+    </header>
+
+    <main class="layout" id="main" aria-live="off">
+      <section class="photo-panel" aria-label="Photo">
+        <div class="photo-wrap">
+          <img id="photo" alt="Student photo" />
+          <div id="photoAlt" class="photo-alt" hidden>
+            <p>Image not found</p>
+            <button id="fixPathBtn" class="secondary small">Fix path…</button>
+          </div>
+        </div>
+        <div class="feedback" aria-live="polite" id="feedback" role="status"></div>
+      </section>
+
+      <section class="control-panel" aria-label="Options and controls">
+        <div class="controls-top">
+          <div class="mode-toggle" role="group" aria-label="Mode">
+            <button id="modeAllNames" class="toggle active" title="All names list (A)">All Names</button>
+            <button id="modeMC" class="toggle" title="Multiple choice (M)">Multiple Choice (<span id="choiceCountLabel">6</span>)</button>
+            <input id="choiceCount" type="range" min="2" max="9" value="6" aria-label="Multiple choice options count" />
+          </div>
+          <div class="search-wrap">
+            <input id="search" type="search" placeholder="Search/filter names" aria-label="Search names" />
+          </div>
+          <div class="toggles">
+            <label><input id="hideMastered" type="checkbox" /> Hide Mastered</label>
+            <label><input id="highContrast" type="checkbox" /> High Contrast</label>
+          </div>
+        </div>
+
+        <div id="options" class="options" role="listbox" aria-label="Answer options"></div>
+
+        <div class="controls-bottom">
+          <button id="revealBtn" title="Space">Reveal</button>
+          <button id="skipBtn" class="secondary" title="S">Skip</button>
+          <button id="shuffleBtn" class="secondary" title="R">Shuffle</button>
+          <button id="resetSessionBtn" class="danger ghost">Reset Session</button>
+          <button id="nextBtn" class="primary" title="Enter">Next</button>
+        </div>
+
+        <footer class="footer">
+          <div id="sessionStats" class="stats">
+            <span>Seen: <strong id="statSeen">0</strong></span>
+            <span>Correct: <strong id="statCorrect">0</strong></span>
+            <span>Accuracy: <strong id="statAccuracy">0%</strong></span>
+            <span>Streak: <strong id="statStreak">0</strong></span>
+          </div>
+          <button id="overallStatsBtn" class="linklike">Overall stats</button>
+        </footer>
+      </section>
+    </main>
+
+    <section id="emptyState" class="empty-state" role="region" aria-live="polite">
+      <p>Build a dataset from an images folder to begin. Your data stays on this device.</p>
+    </section>
+
+    <!-- Modals -->
+    <div id="modal" class="modal" aria-hidden="true" aria-modal="true" role="dialog">
+      <div class="modal-content" role="document">
+        <header class="modal-header">
+          <h2 id="modalTitle">Modal</h2>
+          <button id="modalClose" class="icon" aria-label="Close">✕</button>
+        </header>
+        <div id="modalBody" class="modal-body"></div>
+        <footer class="modal-footer">
+          <button id="modalCancel" class="secondary">Cancel</button>
+          <button id="modalOk" class="primary">OK</button>
+        </footer>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+  </html>

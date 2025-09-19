@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b2337"/>
+      <stop offset="100%" stop-color="#0f1424"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#g)"/>
+  <circle cx="100" cy="75" r="35" fill="#2a3555"/>
+  <rect x="45" y="120" width="110" height="50" rx="25" fill="#222c49"/>
+  <g fill="#41507a" opacity="0.8">
+    <circle cx="100" cy="75" r="12"/>
+    <rect x="65" y="130" width="70" height="10" rx="5"/>
+  </g>
+  <text x="100" y="190" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#8aa0d6">No image</text>
+  <rect x="4" y="4" width="192" height="192" rx="12" ry="12" fill="none" stroke="#2f3a5a"/>
+  Sorry, your browser does not support inline SVG.
+  
+</svg>
+
